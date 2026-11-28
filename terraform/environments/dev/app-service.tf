@@ -29,6 +29,10 @@ resource "azurerm_linux_web_app" "web" {
     Api__Address                          = "https://${azurerm_linux_web_app.api.default_hostname}/"
   }
 
+  lifecycle {
+    ignore_changes = [tags["hidden-link: /app-insights-resource-id"]]
+  }
+
   tags = azurerm_resource_group.app.tags
 }
 
