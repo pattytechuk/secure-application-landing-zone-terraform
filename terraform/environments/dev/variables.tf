@@ -22,3 +22,8 @@ variable "sql_admin_object_id" {
   description = "Object ID of the SQL Entra administrator."
   type        = string
 }
+
+variable "allowed_public_ip" {
+  description = "Public IPv4 address allowed to access the Dev App Services."
+  type        = string
+}

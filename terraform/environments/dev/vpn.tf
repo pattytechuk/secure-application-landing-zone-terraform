@@ -28,6 +28,8 @@ resource "azurerm_public_ip" "vpn" {
 # from the 172.20.50.0/24 address pool.
 
 /*
+# diag-vng-cirrus-dev was created manually and is not managed here.
+# Verify it is removed with the gateway after the approved Terraform apply.
 resource "azurerm_virtual_network_gateway" "dev" {
   name                = "vng-cirrus-dev"
   location            = azurerm_resource_group.app.location
@@ -35,7 +37,7 @@ resource "azurerm_virtual_network_gateway" "dev" {
 
   type          = "Vpn"
   vpn_type      = "RouteBased"
-  sku           = "VpnGw1AZ"
+  sku           = "Basic"
   generation    = "Generation1"
   active_active = false
 
@@ -59,5 +61,4 @@ resource "azurerm_virtual_network_gateway" "dev" {
 
   tags = azurerm_resource_group.app.tags
 }
-
 */
