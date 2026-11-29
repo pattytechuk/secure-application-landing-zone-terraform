@@ -30,3 +30,48 @@ resource "azurerm_private_dns_zone_virtual_network_link" "sql" {
   # Uses the same tags as the resource group.
   tags = azurerm_resource_group.app.tags
 }
+
+resource "azurerm_private_dns_zone" "key_vault" {
+  name                = "privatelink.vaultcore.azure.net"
+  resource_group_name = azurerm_resource_group.app.name
+  tags                = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "key_vault" {
+  name                  = "link-cirrus-key-vault-dev"
+  resource_group_name   = azurerm_resource_group.app.name
+  private_dns_zone_name = azurerm_private_dns_zone.key_vault.name
+  virtual_network_id    = module.networking.vnet_id
+  registration_enabled  = false
+  tags                  = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_private_dns_zone" "storage" {
+  name                = "privatelink.blob.core.windows.net"
+  resource_group_name = azurerm_resource_group.app.name
+  tags                = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "storage" {
+  name                  = "link-cirrus-storage-dev"
+  resource_group_name   = azurerm_resource_group.app.name
+  private_dns_zone_name = azurerm_private_dns_zone.storage.name
+  virtual_network_id    = module.networking.vnet_id
+  registration_enabled  = false
+  tags                  = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_private_dns_zone" "app_service" {
+  name                = "privatelink.azurewebsites.net"
+  resource_group_name = azurerm_resource_group.app.name
+  tags                = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "app_service" {
+  name                  = "link-cirrus-app-service-dev"
+  resource_group_name   = azurerm_resource_group.app.name
+  private_dns_zone_name = azurerm_private_dns_zone.app_service.name
+  virtual_network_id    = module.networking.vnet_id
+  registration_enabled  = false
+  tags                  = azurerm_resource_group.app.tags
+}
