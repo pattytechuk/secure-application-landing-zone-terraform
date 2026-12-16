@@ -1,1 +1,1 @@
-Original sample workflows, kept for reference.
+The application deployment workflow is kept as a reference for future CI/CD development. Terraform is the supported infrastructure provisioning mechanism; Bicep and Azure Developer CLI deployment are retired.
