@@ -23,5 +23,14 @@ resource "azurerm_mssql_database" "app" {
   max_size_gb    = 2
   zone_redundant = false
 
+  short_term_retention_policy {
+    retention_days = 7
+  }
+
   tags = azurerm_resource_group.app.tags
+}
+
+resource "azurerm_mssql_server_extended_auditing_policy" "app" {
+  server_id              = azurerm_mssql_server.app.id
+  log_monitoring_enabled = true
 }

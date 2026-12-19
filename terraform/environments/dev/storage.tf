@@ -12,5 +12,21 @@ resource "azurerm_storage_account" "app" {
   default_to_oauth_authentication = true
   public_network_access_enabled   = false
 
+  blob_properties {
+    delete_retention_policy {
+      days                     = 7
+      permanent_delete_enabled = false
+    }
+
+    container_delete_retention_policy {
+      days = 7
+    }
+  }
+
+  network_rules {
+    default_action = "Deny"
+    bypass         = ["None"]
+  }
+
   tags = azurerm_resource_group.app.tags
 }
